@@ -21,13 +21,13 @@ def on_startup() -> None:
     # Seed a default admin user for easier local setup.
     db: Session = SessionLocal()
     try:
-        existing_admin = db.query(User).filter(User.username == "admin").first()
+        existing_admin = db.query(User).filter(User.username == settings.seed_admin_username).first()
         if not existing_admin:
             db.add(
                 User(
-                    username="admin",
-                    full_name="System Admin",
-                    hashed_password=get_password_hash("admin123"),
+                    username=settings.seed_admin_username,
+                    full_name=settings.seed_admin_full_name,
+                    hashed_password=get_password_hash(settings.seed_admin_password),
                     role=UserRole.ADMIN,
                     is_active=True,
                 )
